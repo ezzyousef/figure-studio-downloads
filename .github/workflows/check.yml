@@ -1,0 +1,22 @@
+name: checks
+on:
+  pull_request:
+  push:
+    branches: [main, "upgrade/**"]
+  schedule:
+    - cron: "17 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Manifest, page, lint (browser test skips if no Chromium is found)
+        run: npm test
+      - name: Release assets exist and match the manifest (read-only public API)
+        run: npm run verify:online

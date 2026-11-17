@@ -1,0 +1,36 @@
+{
+  "schema": "figure-studio-release-manifest/1",
+  "updated": "2026-11-17",
+  "repository": "https://github.com/ezzyousef/figure-studio-downloads",
+  "signature": "Not signed yet. The owner signs this file offline; see docs/RELEASE_PROCESS.md.",
+  "channels": {
+    "stable": { "latest": "2.2.0" },
+    "beta": { "latest": null }
+  },
+  "releases": [
+    {
+      "version": "2.2.0",
+      "channel": "stable",
+      "status": "available",
+      "date": "2026-11-02",
+      "tag": "v2.2.0",
+      "notes_url": "https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v2.2.0",
+      "platform": { "os": "windows", "arch": "x64", "min_os": null },
+      "minimum_upgrade_from": null,
+      "mandatory": false,
+      "rollback_to": null,
+      "revoked_reason": null,
+      "assets": [
+        {
+          "name": "FigureStudio-2.2.0-shared-Setup.exe",
+          "kind": "installer",
+          "url": "https://github.com/ezzyousef/figure-studio-downloads/releases/download/v2.2.0/FigureStudio-2.2.0-shared-Setup.exe",
+          "size": 86098380,
+          "sha256": "fcf63ce21375760e9ca304a7afaa9326f619f771388749d193a7cff84d28a687",
+          "sha256_source": "GitHub release asset digest, read 2026-11-17; not yet recomputed from a local copy of the file",
+          "code_signed": false
+        }
+      ]
+    }
+  ]
+}

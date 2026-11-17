@@ -1,0 +1,5 @@
+releases/manifest.json -text
+releases/manifest.json.sig -text
+releases/manifest-public-key.pem -text
+*.woff2 binary
+*.png binary

@@ -1,0 +1,20 @@
+{
+  "name": "figure-studio-downloads",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Download hub for Figure Studio. Dev tooling only; nothing is shipped to visitors from npm.",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/manifest.test.mjs && node tests/static.test.mjs && html-validate index.html faq.html && node tests/browser.test.mjs",
+    "verify": "node tools/verify-manifest.mjs",
+    "verify:online": "node tools/verify-manifest.mjs --online"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
+    "axe-core": "4.10.2",
+    "html-validate": "9.5.5",
+    "puppeteer-core": "24.4.0"
+  }
+}
