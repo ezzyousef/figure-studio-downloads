@@ -13,11 +13,14 @@ const fail = (s) => { bad++; console.error("FAIL:", s); };
 
 for (const p of validateManifest(m)) fail(p);
 
-const sigPath = path + ".sig", keyPath = "releases/manifest-public-key.pem";
-if (existsSync(sigPath) && existsSync(keyPath)) {
+const sigPath = path + ".sig";
+const keyPath = args.includes("--public-key") ? args[args.indexOf("--public-key") + 1] : "releases/manifest-public-key.pem";
+const hasSig = existsSync(sigPath), hasKey = existsSync(keyPath);
+if (hasSig && hasKey) {
   if (verifyBytes(bytes, readFileSync(sigPath, "utf8"), readFileSync(keyPath, "utf8"))) console.log("signature: valid");
   else fail("signature does not match manifest");
-} else if (args.includes("--require-signature")) fail("no signature or public key committed");
+} else if (hasSig !== hasKey) fail(`incomplete signing files: ${hasSig ? "signature without public key" : "public key without signature"}`);
+else if (args.includes("--require-signature")) fail("no signature or public key committed");
 else console.log("signature: NOT SIGNED (owner has not signed this manifest yet)");
 
 if (args.includes("--online")) {

@@ -47,10 +47,32 @@ try {
   const s = spawnSync("node", ["tools/sign-manifest.mjs", keyFile, mp], { encoding: "utf8" });
   ok(s.status === 0, `sign tool ran: ${s.stderr}`);
   ok(!s.stdout.includes("PRIVATE KEY"), "sign tool never prints the private key");
-  const v = spawnSync("node", ["tools/verify-manifest.mjs", "--manifest", mp, "--require-signature"], { encoding: "utf8" });
-  ok(v.status !== 0 && /no signature or public key/.test(v.stderr), "required signature fails when no public key is committed");
-  const unsigned = spawnSync("node", ["tools/verify-manifest.mjs"], { encoding: "utf8" });
-  ok(unsigned.status === 0 && /NOT SIGNED/.test(unsigned.stdout), "shipped manifest verifies and says it is unsigned");
+  // Each case gets its own directory and an explicit --public-key, so committing a real signature never changes these results.
+  const run = (extra, m = mp) => spawnSync("node", ["tools/verify-manifest.mjs", "--manifest", m, ...extra], { encoding: "utf8" });
+  const pubFile = join(dir, "pub.pem"); writeFileSync(pubFile, pubPem);
+  const none = join(dir, "absent.pem");
+  const mp2 = join(dir, "m2.json"); writeFileSync(mp2, raw);
+  const v = run(["--public-key", none, "--require-signature"], mp2);
+  ok(v.status !== 0 && /no signature or public key/.test(v.stderr), "required signature fails when none exists");
+  // sign tool wrote mp + ".sig" above
+  const full = run(["--public-key", pubFile]);
+  ok(full.status === 0 && /signature: valid/.test(full.stdout), `signed pair verifies: ${full.stderr}`);
+  const sigOnly = run(["--public-key", none]);
+  ok(sigOnly.status !== 0 && /signature without public key/.test(sigOnly.stderr), "signature without public key is rejected, not treated as unsigned");
+  const sigCopy = readFileSync(mp + ".sig");
+  const keyOnly = run(["--public-key", pubFile], mp2);
+  ok(keyOnly.status !== 0 && /public key without signature/.test(keyOnly.stderr), "public key without signature is rejected");
+  const unsigned = run(["--public-key", none], mp2);
+  ok(unsigned.status === 0 && /NOT SIGNED/.test(unsigned.stdout), "unsigned only when both files are absent");
+  writeFileSync(mp, Buffer.concat([raw, Buffer.from(" ")]));
+  const tampered = run(["--public-key", pubFile]);
+  ok(tampered.status !== 0 && /does not match/.test(tampered.stderr), "tampered signed manifest fails");
+  writeFileSync(mp, raw);
+  const wrong = join(dir, "wrong.pem"); writeFileSync(wrong, other);
+  ok(run(["--public-key", wrong]).status !== 0, "signature under a different key fails");
+  ok(sigCopy.length > 0, "signature file is non-empty");
+  const shipped = spawnSync("node", ["tools/verify-manifest.mjs"], { encoding: "utf8" });
+  ok(shipped.status === 0, `shipped manifest verifies in its current signing state: ${shipped.stderr}`);
 
   const art = join(dir, "FigureStudio-9.9.9-test-Setup.exe"); writeFileSync(art, "hello");
   const p = spawnSync("node", ["tools/plan-entry.mjs", "9.9.9", "beta", art], { encoding: "utf8" });

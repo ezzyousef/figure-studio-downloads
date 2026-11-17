@@ -27,8 +27,9 @@
           "url": "https://github.com/ezzyousef/figure-studio-downloads/releases/download/v2.2.0/FigureStudio-2.2.0-shared-Setup.exe",
           "size": 86098380,
           "sha256": "fcf63ce21375760e9ca304a7afaa9326f619f771388749d193a7cff84d28a687",
-          "sha256_source": "GitHub release asset digest, read 2026-11-17; not yet recomputed from a local copy of the file",
-          "code_signed": false
+          "sha256_source": "Recomputed independently by the owner on 2026-11-17 from the downloaded file (size 86,098,380 bytes); matches the GitHub release digest",
+          "code_signed": false,
+          "code_signed_source": "Get-AuthenticodeSignature on the downloaded file, 2026-11-17: NotSigned"
         }
       ]
     }

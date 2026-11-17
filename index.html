@@ -45,7 +45,7 @@
 <div><p class="over">Before you run it</p></div>
 <div>
 <h2 id="us-h">The installer is not signed</h2>
-<div class="note"><p>The installer is not signed with a code-signing certificate, because the author has not obtained one. Windows SmartScreen may therefore say it protected your PC, or show an unknown publisher. This is expected for an unsigned installer. It does not prove the file is bad, and it does not prove it is good: check the SHA-256 below before you run it.</p></div>
+<div class="note"><p>The installer is not signed with a code-signing certificate; the author has not obtained one. This was confirmed on 2026-11-17 by running <code>Get-AuthenticodeSignature</code> on the downloaded v2.2.0 file, which reported <code>NotSigned</code>. Windows SmartScreen may therefore say it protected your PC, or show an unknown publisher. That is expected for an unsigned installer. It does not prove the file is bad, and it does not prove it is good: check the SHA-256 below before you run it.</p></div>
 <p>If the checksum matches, choose <em>More info</em>, then <em>Run anyway</em>. If it does not match, delete the file and tell the author.</p>
 </div>
 </div>
@@ -58,7 +58,8 @@
 <h2 id="v-h">Check the checksum</h2>
 <p>In PowerShell, from the folder holding the download:</p>
 <pre tabindex="0" aria-label="PowerShell command">Get-FileHash -Algorithm SHA256 .\FigureStudio-2.2.0-shared-Setup.exe</pre>
-<p>The result must equal the SHA-256 shown above, letter for letter. The value comes from the GitHub release asset record and is also listed in <a href="releases/manifest.json">releases/manifest.json</a>.</p>
+<p>The result must equal the SHA-256 shown above, letter for letter. The author downloaded the v2.2.0 installer on 2026-11-17 and recomputed the hash independently: it matched both this page and the GitHub release record. It is also listed in <a href="releases/manifest.json">releases/manifest.json</a>.</p>
+<p>A matching checksum proves that you have the file that was published. It does not prove that the software is safe.</p>
 <p>The manifest is not signed yet, so a checksum read from this page is only as trustworthy as this repository. For a second source, compare it with the digest GitHub shows on the release page itself.</p>
 </div>
 </div>
@@ -71,7 +72,7 @@
 <h2 id="r-h">What you need</h2>
 <table>
 <tbody>
-<tr><th scope="row">Operating system</th><td>64-bit Windows (x64). Tested by the author on Windows 11. The lowest supported Windows version has not been confirmed.</td></tr>
+<tr><th scope="row">Operating system</th><td>64-bit Windows (x64). Windows 11 x64 verified; Windows 10 x64 not yet verified, so Windows 10 is not claimed as supported. Windows 10 has also reached the end of standard support from Microsoft.</td></tr>
 <tr><th scope="row">Python</th><td>Not required.</td></tr>
 <tr><th scope="row">Administrator rights</th><td>Not required by default: the installer installs for the current user and may offer a choice.</td></tr>
 <tr><th scope="row">Licence</th><td>Required to use Figure Studio. See the <a href="faq.html">licence FAQ</a>.</td></tr>
@@ -95,7 +96,7 @@
 <li>Code plugins, installed off and run only after explicit trust. This is process separation, not a sandbox.</li>
 <li>Collaboration packages with previews by default and optional encryption.</li>
 </ul>
-<p>2.1 projects open unchanged. The full notes are on the <a href="https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v2.2.0" rel="noopener">GitHub release page</a>.</p>
+<p>2.1 projects open unchanged. The release page is <a href="https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v2.2.0" rel="noopener">on GitHub</a>; its text is shorter than the list above.</p>
 <p>Older versions: none are listed here, because 2.2.0 is the only release published in this repository.</p>
 </div>
 </div>
@@ -107,6 +108,7 @@
 <div>
 <h2 id="l-h">Terms and your data</h2>
 <p>Figure Studio is not free software. It is licensed, not sold, to one named person at a time, under the End User Licence Agreement shown by the installer. Third-party components keep their own licences. Questions about activation and device changes are answered in the <a href="faq.html">licence FAQ</a>.</p>
+<p>Technical problems and feature requests: <a href="https://github.com/ezzyousef/figure-studio-downloads/issues" rel="noopener">GitHub Issues</a>. Never post a licence key or licence file there. Private matters are described in the <a href="faq.html#support">licence FAQ</a>.</p>
 <p>This page uses no cookies, no scripts, no analytics and no third-party requests, including fonts. GitHub, which serves the download, keeps its own logs; see GitHub's privacy statement.</p>
 </div>
 </div>

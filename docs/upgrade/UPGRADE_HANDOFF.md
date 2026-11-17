@@ -3,7 +3,7 @@
 Repo `E:\Lab Apps\figure-studio-downloads`, branch `upgrade/15-figure-studio-downloads` (pushed; hash in the final report). Nothing merged to main.
 
 ## Owner decisions and actions
-1. Recompute the 2.2.0 hash from a local download (`Get-FileHash`) and confirm it equals the manifest.
+1. DONE by the owner 2026-11-17: hash recomputed and matching; installer confirmed NotSigned. Remaining items: see FINAL_AUDIT.md.
 2. Confirm whether the 2.2.0 exe is Authenticode-signed. The page says unsigned (based on the app docs). Fix `code_signed` and the SmartScreen wording if wrong.
 3. State the lowest supported Windows version (`min_os` is null; the page says unconfirmed).
 4. Choose manifest signing: generate an offline Ed25519 key and run `tools/sign-manifest.mjs` (see RELEASE_PROCESS.md). Until then the page says the manifest is unsigned.
