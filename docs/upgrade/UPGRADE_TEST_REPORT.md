@@ -5,7 +5,7 @@ Command: `npm test` from the repo root, after `npm install`.
 | Suite | Result |
 |---|---|
 | `node tests/manifest.test.mjs` | 33 passed, 0 failed (validation, signed/unsigned/partial-pair fixtures in temp dirs, tamper, wrong key, garbage signature, dry-run sign/verify with a throwaway key in a temp dir, plan-entry hashes known bytes and writes nothing) |
-| `node tests/static.test.mjs` | 249 passed, 0 failed (metadata, CSP, no scripts or trackers or third-party requests, noopener, local refs and anchors, page matches manifest, unsigned/SmartScreen stated, no 2.3.0 claim, no key or token patterns, no binaries committed, workflow least privilege) |
+| `node tests/static.test.mjs` | 255 passed, 0 failed (metadata, CSP, no scripts or trackers or third-party requests, noopener, local refs and anchors, page matches manifest, unsigned/SmartScreen stated, no 2.3.0 claim, no key or token patterns, no binaries committed, workflow least privilege) |
 | `html-validate index.html faq.html` | clean |
 | `node tests/browser.test.mjs` (msedge, puppeteer-core 24.4.0, axe-core 4.10.2) | 36 passed, 0 failed (2 pages x light/dark x 360/1280 px: axe wcag2a/aa/21aa/22aa plus best practice, no overflow, no CSP violations, zero external requests; skip link first Tab stop; 24 px targets) |
 | `node tools/verify-manifest.mjs --online` | run once by hand before the owner verified the installer himself: "manifest: ok" (asset exists; size and digest equal GitHub's). One read-only call to the public GitHub API. Signature: NOT SIGNED |
