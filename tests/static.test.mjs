@@ -61,7 +61,7 @@ ok(idx.includes(stable.version) && idx.includes(stable.date), "index shows the s
 ok(idx.includes((asset.size / 1048576).toFixed(1) + " MiB") && idx.includes(asset.size.toLocaleString("en-US") + " bytes"), "index shows size in MiB and exact bytes");
 ok(!/2\.3\.0/.test(idx) || /not released/i.test(idx), "page does not present 2.3.0 as released");
 ok(/SmartScreen/.test(idx) && (asset.code_signed ? true : /not signed/i.test(idx)), "unsigned installer and SmartScreen stated");
-ok(asset.code_signed || (/Get-AuthenticodeSignature/.test(idx) && /NotSigned/.test(idx) && /2026-11-17/.test(idx)), "unsigned claim names its evidence (Get-AuthenticodeSignature, NotSigned, date)");
+ok(asset.code_signed || (/Get-AuthenticodeSignature/.test(idx) && /NotSigned/.test(idx) && idx.includes((asset.code_signed_source.match(/\d{4}-\d{2}-\d{2}/) || ["no date"])[0])), "unsigned claim names its evidence (Get-AuthenticodeSignature, NotSigned, date)");
 ok(/matching checksum proves[^.]*file that was published[.] It does not prove that the software is safe/i.test(idx), "page says a checksum does not prove safety");
 ok(/Windows 10 x64 not yet verified/.test(idx) && /end of standard support/.test(idx) && !/Windows 10[^.]*\bis supported/i.test(idx), "Windows 10 not claimed, end of support noted");
 ok(/\[support email — to be confirmed by the owner\]/.test(fq) && !/@[a-z0-9-]+\.[a-z]{2,}/i.test(idx + fq), "support email is a placeholder, no address invented");

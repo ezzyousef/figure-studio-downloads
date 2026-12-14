@@ -1,13 +1,42 @@
 {
   "schema": "figure-studio-release-manifest/1",
-  "updated": "2026-11-17",
+  "updated": "2026-12-14",
   "repository": "https://github.com/ezzyousef/figure-studio-downloads",
   "signature": "Not signed yet. The owner signs this file offline; see docs/RELEASE_PROCESS.md.",
   "channels": {
-    "stable": { "latest": "2.2.0" },
+    "stable": { "latest": "3.1.0" },
     "beta": { "latest": null }
   },
   "releases": [
+    {
+      "version": "3.1.0",
+      "channel": "stable",
+      "status": "available",
+      "date": "2026-12-14",
+      "tag": "v3.1.0",
+      "notes_url": "https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v3.1.0",
+      "platform": {
+        "os": "windows",
+        "arch": "x64",
+        "min_os": null
+      },
+      "minimum_upgrade_from": null,
+      "mandatory": false,
+      "rollback_to": "2.2.0",
+      "revoked_reason": null,
+      "assets": [
+        {
+          "name": "FigureStudio-3.1.0-shared-Setup.exe",
+          "kind": "installer",
+          "url": "https://github.com/ezzyousef/figure-studio-downloads/releases/download/v3.1.0/FigureStudio-3.1.0-shared-Setup.exe",
+          "size": 88797820,
+          "sha256": "feebc7b7763a7425fa05bb236eb69522372b8aa87b713ca1ef0d78c0e2365e53",
+          "sha256_source": "Computed on 2026-12-14 from the installer as built; matches the GitHub release digest",
+          "code_signed": false,
+          "code_signed_source": "Get-AuthenticodeSignature on the installer, 2026-12-14: NotSigned"
+        }
+      ]
+    },
     {
       "version": "2.2.0",
       "channel": "stable",

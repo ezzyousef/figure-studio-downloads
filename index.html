@@ -27,14 +27,14 @@
 <div class="grid">
 <div><p class="over">Latest stable</p></div>
 <div class="release">
-<h2 id="dl-h">Version 2.2.0</h2>
-<p class="meta">Released 2026-11-02, stable channel. There is no beta channel at present.</p>
+<h2 id="dl-h">Version 3.1.0</h2>
+<p class="meta">Released 2026-12-14, stable channel. There is no beta channel at present.</p>
 <dl class="facts">
-<div><dt>File</dt><dd>FigureStudio-2.2.0-shared-Setup.exe</dd></div>
-<div><dt>Size</dt><dd>82.1 MiB (86,098,380 bytes)</dd></div>
-<div><dt>SHA-256</dt><dd><span class="hash">fcf63ce21375760e9ca304a7afaa9326f619f771388749d193a7cff84d28a687</span></dd></div>
+<div><dt>File</dt><dd>FigureStudio-3.1.0-shared-Setup.exe</dd></div>
+<div><dt>Size</dt><dd>84.7 MiB (88,797,820 bytes)</dd></div>
+<div><dt>SHA-256</dt><dd><span class="hash">feebc7b7763a7425fa05bb236eb69522372b8aa87b713ca1ef0d78c0e2365e53</span></dd></div>
 </dl>
-<p><a class="button" rel="noopener" href="https://github.com/ezzyousef/figure-studio-downloads/releases/download/v2.2.0/FigureStudio-2.2.0-shared-Setup.exe">Download the installer (GitHub release)</a></p>
+<p><a class="button" rel="noopener" href="https://github.com/ezzyousef/figure-studio-downloads/releases/download/v3.1.0/FigureStudio-3.1.0-shared-Setup.exe">Download the installer (GitHub release)</a></p>
 <p>Every download here is an asset of an official <a href="https://github.com/ezzyousef/figure-studio-downloads/releases" rel="noopener">GitHub release</a> of this repository. Nothing is hosted on this page.</p>
 </div>
 </div>
@@ -45,7 +45,7 @@
 <div><p class="over">Before you run it</p></div>
 <div>
 <h2 id="us-h">The installer is not signed</h2>
-<div class="note"><p>The installer is not signed with a code-signing certificate; the author has not obtained one. This was confirmed on 2026-11-17 by running <code>Get-AuthenticodeSignature</code> on the downloaded v2.2.0 file, which reported <code>NotSigned</code>. Windows SmartScreen may therefore say it protected your PC, or show an unknown publisher. That is expected for an unsigned installer. It does not prove the file is bad, and it does not prove it is good: check the SHA-256 below before you run it.</p></div>
+<div class="note"><p>The installer is not signed with a code-signing certificate; the author has not obtained one. This was confirmed on 2026-12-14 by running <code>Get-AuthenticodeSignature</code> on the v3.1.0 file, which reported <code>NotSigned</code>. Windows SmartScreen may therefore say it protected your PC, or show an unknown publisher. That is expected for an unsigned installer. It does not prove the file is bad, and it does not prove it is good: check the SHA-256 below before you run it.</p></div>
 <p>If the checksum matches, choose <em>More info</em>, then <em>Run anyway</em>. If it does not match, delete the file and tell the author.</p>
 </div>
 </div>
@@ -57,8 +57,8 @@
 <div>
 <h2 id="v-h">Check the checksum</h2>
 <p>In PowerShell, from the folder holding the download:</p>
-<pre tabindex="0" aria-label="PowerShell command">Get-FileHash -Algorithm SHA256 .\FigureStudio-2.2.0-shared-Setup.exe</pre>
-<p>The result must equal the SHA-256 shown above, letter for letter. The author downloaded the v2.2.0 installer on 2026-11-17 and recomputed the hash independently: it matched both this page and the GitHub release record. It is also listed in <a href="releases/manifest.json">releases/manifest.json</a>.</p>
+<pre tabindex="0" aria-label="PowerShell command">Get-FileHash -Algorithm SHA256 .\FigureStudio-3.1.0-shared-Setup.exe</pre>
+<p>The result must equal the SHA-256 shown above, letter for letter. The hash was computed on 2026-12-14 from the v3.1.0 installer and matched the GitHub release record. It is also listed in <a href="releases/manifest.json">releases/manifest.json</a>.</p>
 <p>A matching checksum proves that you have the file that was published. It does not prove that the software is safe.</p>
 <p>The manifest is not signed yet, so a checksum read from this page is only as trustworthy as this repository. For a second source, compare it with the digest GitHub shows on the release page itself.</p>
 </div>
@@ -87,17 +87,18 @@
 <div class="grid">
 <div><p class="over">Release notes</p></div>
 <div>
-<h2 id="n-h">What is in 2.2.0</h2>
-<p>From the 2.2 release notes in the application repository:</p>
+<h2 id="n-h">What is in 3.1.0</h2>
+<p>New since 2.2.0, the last version published here:</p>
 <ul>
-<li>Interactive HTML figures that work offline, with a disclosure before anything is written.</li>
-<li>Watched folders: files are imported or turned into a recipe only on request.</li>
-<li>3D scatter, surface, wireframe and contour views, matrix maps and calibrated pictures.</li>
-<li>Code plugins, installed off and run only after explicit trust. This is process separation, not a sandbox.</li>
-<li>Collaboration packages with previews by default and optional encryption.</li>
+<li>A 3D models workspace: basic and scientific shapes, molecules, polymer chains and networks. Turn them, recolour them, and export PNG, TIFF, SVG or PDF. You can open your own model files or search public model libraries.</li>
+<li>A redesigned window with a ribbon, workspaces and light and dark themes. The classic menu bar is still available.</li>
+<li>Global fitting, uncertainty propagation, signal processing, design of experiments, reliability and quality control, time series and an impedance workspace.</li>
+<li>Heat, diffusion and elastic-plate simulations. Their results are model predictions, not measurements.</li>
+<li>More chart types: raincloud, swarm, kernel density, hexbin, Bland–Altman, forest plot and parallel coordinates.</li>
+<li>A traceability report that records where the numbers in a figure came from.</li>
 </ul>
-<p>2.1 projects open unchanged. The release page is <a href="https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v2.2.0" rel="noopener">on GitHub</a>; its text is shorter than the list above.</p>
-<p>Older versions: none are listed here, because 2.2.0 is the only release published in this repository.</p>
+<p>The release page is <a href="https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v3.1.0" rel="noopener">on GitHub</a>.</p>
+<p>Older version: <a href="https://github.com/ezzyousef/figure-studio-downloads/releases/tag/v2.2.0" rel="noopener">2.2.0</a> stays available on GitHub.</p>
 </div>
 </div>
 </section>

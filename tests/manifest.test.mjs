@@ -15,11 +15,11 @@ const has = (m, re) => validateManifest(m).some(p => re.test(p));
 
 ok(validateManifest(base).length === 0, `shipped manifest valid: ${validateManifest(base)}`);
 { const m = clone(); m.releases[0].assets[0].url = "https://example.com/x.exe"; ok(has(m, /official release download URL/), "foreign host refused"); }
-{ const m = clone(); m.releases[0].assets[0].url = m.releases[0].assets[0].url.replace("/v2.2.0/", "/v9.9.9/"); ok(has(m, /official release download URL/), "wrong tag in url refused"); }
+{ const m = clone(); m.releases[0].assets[0].url = m.releases[0].assets[0].url.replace(`/${m.releases[0].tag}/`, "/v9.9.9/"); ok(has(m, /official release download URL/), "wrong tag in url refused"); }
 { const m = clone(); m.releases[0].assets[0].sha256 = "ABC"; ok(has(m, /sha256/), "bad hash refused"); }
 { const m = clone(); m.releases[0].assets[0].sha256 = m.releases[0].assets[0].sha256.toUpperCase(); ok(has(m, /sha256/), "uppercase hash refused (one canonical form)"); }
 { const m = clone(); m.releases[0].version = "2.2"; ok(has(m, /semver/), "non-semver refused"); }
-{ const m = clone(); m.releases[0].status = "revoked"; ok(has(m, /revoked_reason/), "revoked needs a reason"); ok(has(m, /latest 2\.2\.0 is revoked/), "revoked release cannot be channel latest"); }
+{ const m = clone(); m.releases[0].status = "revoked"; ok(has(m, /revoked_reason/), "revoked needs a reason"); ok(validateManifest(m).some(p => p.includes(`latest ${m.channels.stable.latest} is revoked`)), "revoked release cannot be channel latest"); }
 { const m = clone(); m.releases[0].rollback_to = "1.0.0"; ok(has(m, /rollback_to/), "rollback to unknown release refused"); }
 { const m = clone(); m.channels.stable.latest = "3.0.0"; ok(has(m, /not in releases/), "latest must exist"); }
 { const m = clone(); m.releases[0].assets[0].size = 0; ok(has(m, /size/), "zero size refused"); }
