@@ -29,9 +29,9 @@
           "name": "FigureStudio-3.1.0-shared-Setup.exe",
           "kind": "installer",
           "url": "https://github.com/ezzyousef/figure-studio-downloads/releases/download/v3.1.0/FigureStudio-3.1.0-shared-Setup.exe",
-          "size": 88797820,
-          "sha256": "feebc7b7763a7425fa05bb236eb69522372b8aa87b713ca1ef0d78c0e2365e53",
-          "sha256_source": "Computed on 2026-12-14 from the installer as built; matches the GitHub release digest",
+          "size": 88891789,
+          "sha256": "984495497b4d270e4babd83394ab2e6b8b7676faf849bc04cb141756e70bfeda",
+          "sha256_source": "Computed on 2026-12-14 from the rebuilt installer (realistic 3D shapes and slide composer added, same file name and link); matches the GitHub release digest",
           "code_signed": false,
           "code_signed_source": "Get-AuthenticodeSignature on the installer, 2026-12-14: NotSigned"
         }
